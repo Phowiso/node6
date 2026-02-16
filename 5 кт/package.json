@@ -1,0 +1,20 @@
+{
+  "name": "rest-notes-service",
+  "version": "1.0.0",
+  "description": "REST API сервис для хранения заметок в MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "mocha"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.0.3",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {
+    "chai": "^4.3.8",
+    "mocha": "^10.2.0",
+    "supertest": "^6.3.3"
+  }
+}

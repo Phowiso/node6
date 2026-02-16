@@ -1,0 +1,17 @@
+{
+  "name": "vedomosti-news-proxy",
+  "version": "1.0.0",
+  "description": "Прокси для новостей Ведомостей через rss2json",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

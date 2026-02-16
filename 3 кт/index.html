@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>WebSocket Chat</title>
+<style>
+    body { font-family: sans-serif; max-width: 600px; margin: 20px auto; }
+    #messages { border: 1px solid #ccc; height: 300px; padding: 10px; overflow-y: auto; }
+    .msg { margin: 5px 0; }
+    .system { color: gray; font-style: italic; }
+</style>
+</head>
+<body>
+
+<h2>Чат</h2>
+
+<div id="login">
+    Ваше имя: <input id="name"><br><br>
+    Цвет сообщений: <input id="color" type="color" value="#0000ff"><br><br>
+    <button onclick="start()">Войти в чат</button>
+</div>
+
+<div id="chat" style="display:none;">
+    <div id="messages"></div>
+    <input id="input" placeholder="Введите сообщение..." style="width:80%">
+    <button onclick="sendMessage()">Отправить</button>
+</div>
+
+<script>
+let ws;
+
+function addMessage(html) {
+    const div = document.getElementById("messages");
+    div.innerHTML += html;
+    div.scrollTop = div.scrollHeight;
+}
+
+function start() {
+    const name = document.getElementById("name").value.trim();
+    const color = document.getElementById("color").value;
+
+    if (!name) return alert("Введите имя");
+
+    document.getElementById("login").style.display = "none";
+    document.getElementById("chat").style.display = "block";
+
+    ws = new WebSocket("ws://localhost:8080");
+
+    ws.onopen = () => {
+        ws.send(JSON.stringify({ type: "hello", name, color }));
+    };
+
+    ws.onmessage = event => {
+        const data = JSON.parse(event.data);
+
+        if (data.type === "system") {
+            addMessage(`<div class="msg system">${data.text}</div>`);
+        }
+
+        if (data.type === "message") {
+            addMessage(
+                `<div class="msg">
+                    <b style="color:${data.color}">${data.name}:</b>
+                    ${data.text}
+                </div>`
+            );
+        }
+    };
+}
+
+function sendMessage() {
+    const input = document.getElementById("input");
+    ws.send(JSON.stringify({ type: "message", text: input.value }));
+    input.value = "";
+}
+
+document.getElementById("input").addEventListener("keyup", e => {
+    if (e.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
